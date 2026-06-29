@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const title = "Syed Ayan Hyder | Data Science & Machine Learning Enthusiast";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     "Analytics",
     "Recommendation Systems",
     "Predictive Modelling",
-    "Bangalore"
+    "Bangalore",
   ],
   authors: [{ name: "Syed Ayan Hyder" }],
   creator: "Syed Ayan Hyder",
@@ -28,29 +29,34 @@ export const metadata: Metadata = {
     url: "https://ayan-hyder.dev",
     siteName: "Syed Ayan Hyder Portfolio",
     locale: "en_IN",
-    type: "website"
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description
+    description,
   },
   icons: {
-    icon: "/icon"
-  }
+    icon: "/icon",
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: "#000000",
   colorScheme: "dark",
   width: "device-width",
-  initialScale: 1
+  initialScale: 1,
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="min-h-screen bg-black font-sans text-slate-100 antialiased">{children}</body>
+      <body className="min-h-screen bg-black font-sans text-slate-100 antialiased">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
